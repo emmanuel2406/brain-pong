@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>biocompute pong</title>
+<link rel="stylesheet" href="style.css" />
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+<main>
+  <section id="game">
+    <nav class="mode" role="radiogroup">
+      <button id="modeObserve" class="on" role="radio" aria-checked="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+          <circle cx="12" cy="12" r="3.1" fill="currentColor"/>
+        </svg>
+        OBSERVE
+      </button>
+      <button id="modePlay" role="radio" aria-checked="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <defs><clipPath id="racketHead"><ellipse cx="14.5" cy="9.5" rx="5.2" ry="6.2" transform="rotate(45 14.5 9.5)"/></clipPath></defs>
+          <g clip-path="url(#racketHead)" stroke="currentColor" stroke-width="0.7">
+            <path d="M6 9l12 12M8 6l12 12M10 3l12 12M12 0l12 12M3 13l12-12M5 16l12-12M7 19l12-12M9 22l12-12"/>
+          </g>
+          <ellipse cx="14.5" cy="9.5" rx="5.2" ry="6.2" transform="rotate(45 14.5 9.5)" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <path d="M10.3 13.7L3.2 20.8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+        PLAY WITH
+      </button>
+    </nav>
+    <header class="hud">
+      <span><b>HITS</b> <i id="hits">0</i></span>
+      <span><b>MISSES</b> <i id="misses">0</i></span>
+      <span><b>RALLY</b> <i id="rally">0</i></span>
+      <span><b>BEST</b> <i id="best">0</i></span>
+      <span class="right"><b>T</b> <i id="time">0.0</i>s</span>
+    </header>
+    <div class="field-wrap">
+      <canvas id="pong"></canvas>
+      <div id="howto" class="howto hidden">
+        <span><kbd>W</kbd><kbd>&uarr;</kbd> UP</span>
+        <span><kbd>S</kbd><kbd>&darr;</kbd> DOWN</span>
+      </div>
+    </div>
+    <footer class="controls">
+      <label>
+        <span>BALL SPEED <i id="ballSpeedVal"></i></span>
+        <input id="ballSpeed" type="range" min="0.2" max="1.6" step="0.05" value="0.6" />
+      </label>
+      <label>
+        <span>PADDLE SIZE <i id="paddleSizeVal"></i></span>
+        <input id="paddleSize" type="range" min="0.06" max="0.6" step="0.01" value="0.25" />
+      </label>
+      <div class="buttons">
+        <button id="pause">PAUSE</button>
+        <button id="reset">RESET</button>
+      </div>
+    </footer>
+  </section>
+  <section id="mea">
+    <div id="mea-canvas"></div>
+    <div class="legend">
+      <span class="chip up">UP</span>
+      <span class="chip down">DOWN</span>
+      <span class="chip sens">SENSORY STIM</span>
+      <span class="chip fb">FEEDBACK STIM</span>
+      <span class="chip rec">RECORD</span>
+      <span class="chip neur" id="neurons"></span>
+    </div>
+  </section>
+</main>
+<div id="status">LOADING</div>
+<script type="module" src="main.js"></script>
+</body>
+</html>
