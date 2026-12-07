@@ -2,6 +2,8 @@
 
 A simulated dish of cortical neurons playing Pong, and a way to watch it think.
 
+**Live:** https://brain-pong-eta.vercel.app
+
 ![Play mode: the user's paddle on the left, the culture's paddle on the right, and the 8x8 electrode array with UP (blue) and DOWN (orange) motor regions firing](docs/play.png)
 
 ## Why

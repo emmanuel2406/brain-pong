@@ -1,0 +1,8 @@
+.venv
+vendor
+server
+docs
+.github
+*.md
+run.sh
+.DS_Store
